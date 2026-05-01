@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#93000a",
+                    "on-primary-fixed": "#121b2e",
+                    "surface-container-highest": "#323537",
+                    "inverse-on-surface": "#2d3133",
+                    "tertiary-fixed-dim": "#b8c4ff",
+                    "outline": "#8f9097",
+                    "on-surface-variant": "#c6c6cd",
+                    "surface-container": "#1d2022",
+                    "surface-dim": "#101415",
+                    "on-background": "#e0e3e5",
+                    "on-error-container": "#ffdad6",
+                    "primary-fixed": "#dae2fd",
+                    "on-error": "#690005",
+                    "tertiary-container": "#00124f",
+                    "on-surface": "#e0e3e5",
+                    "tertiary": "#b8c4ff",
+                    "surface-container-low": "#191c1e",
+                    "on-tertiary": "#1a2b6a",
+                    "primary-container": "#10192c",
+                    "surface-container-lowest": "#0b0f10",
+                    "on-primary-container": "#798299",
+                    "surface-container-high": "#272a2c",
+                    "outline-variant": "#45464d",
+                    "on-secondary": "#003825",
+                    "on-secondary-container": "#00452e",
+                    "surface": "#101415",
+                    "secondary-fixed-dim": "#45dfa4",
+                    "on-tertiary-fixed": "#001354",
+                    "surface-variant": "#323537",
+                    "on-tertiary-container": "#6f7ec2",
+                    "secondary": "#45dfa4",
+                    "on-primary": "#273044",
+                    "on-tertiary-fixed-variant": "#334282",
+                    "on-secondary-fixed-variant": "#005137",
+                    "secondary-container": "#00bd85",
+                    "inverse-surface": "#e0e3e5",
+                    "inverse-primary": "#555e74",
+                    "background": "#101415",
+                    "secondary-fixed": "#68fcbf",
+                    "error": "#ffb4ab",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-secondary-fixed": "#002114",
+                    "surface-bright": "#363a3b",
+                    "primary": "#bec6e0",
+                    "tertiary-fixed": "#dde1ff",
+                    "on-primary-fixed-variant": "#3e475c",
+                    "surface-tint": "#bec6e0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-margin": "64px",
+                    "container-padding": "40px",
+                    "unit": "8px",
+                    "element-gap": "16px",
+                    "gutter-md": "24px"
+            },
+            "fontFamily": {
+                    "display-timer": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "display-timer": ["84px", {"lineHeight": "100px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .mica-bg {
+            background-image: radial-gradient(at 0% 0%, rgba(69, 223, 164, 0.05) 0px, transparent 50%), 
+                              radial-gradient(at 100% 100%, rgba(184, 196, 255, 0.05) 0px, transparent 50%);
+        }
+        .acrylic {
+            backdrop-filter: blur(40px);
+            background-color: rgba(29, 32, 34, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-surface mica-bg min-h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<aside class="h-screen w-72 border-r border-white/5 bg-[#10192C]/40 backdrop-blur-2xl flex flex-col py-8 z-20">
+<div class="px-8 mb-12">
+<h1 class="text-xl font-bold text-slate-50 tracking-tight font-headline-md">FocusRest</h1>
+<p class="text-xs font-label-caps text-on-primary-container tracking-widest mt-1 uppercase">Deep Work &amp; Recovery</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="bg-emerald-400/10 text-emerald-400 border-l-4 border-emerald-400 font-semibold py-3 px-6 flex items-center gap-4 transition-all hover:bg-white/5" href="#">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+<span class="font-inter text-sm antialiased">Schedule</span>
+</a>
+<a class="text-slate-400 py-3 px-6 flex items-center gap-4 transition-all hover:bg-white/5 hover:text-slate-100" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="font-inter text-sm antialiased">Notifications</span>
+</a>
+<a class="text-slate-400 py-3 px-6 flex items-center gap-4 transition-all hover:bg-white/5 hover:text-slate-100" href="#">
+<span class="material-symbols-outlined" data-icon="fitness_center">fitness_center</span>
+<span class="font-inter text-sm antialiased">Activity Preferences</span>
+</a>
+<a class="text-slate-400 py-3 px-6 flex items-center gap-4 transition-all hover:bg-white/5 hover:text-slate-100" href="#">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+<span class="font-inter text-sm antialiased">Stats &amp; Achievements</span>
+</a>
+</nav>
+<div class="mt-auto px-8 py-6 space-y-4">
+<button class="w-full py-3 px-4 bg-gradient-to-r from-secondary-container to-secondary text-on-secondary font-semibold rounded-lg text-sm shadow-lg shadow-secondary/20 hover:brightness-110 active:scale-95 transition-all">
+                Start Focus Session
+            </button>
+<div class="pt-6 border-t border-white/5 flex flex-col gap-2">
+<a class="text-slate-400 flex items-center gap-3 text-xs font-medium hover:text-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-base" data-icon="help">help</span>
+<span>Help</span>
+</a>
+<a class="text-slate-400 flex items-center gap-3 text-xs font-medium hover:text-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-base" data-icon="logout">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col min-w-0 relative h-screen overflow-y-auto">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-30 bg-[#10192C]/60 backdrop-blur-xl border-b border-white/10 flex justify-between items-center w-full px-10 py-4">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm" data-icon="search">search</span>
+<input class="w-full bg-white/5 border-none rounded-lg pl-10 pr-4 py-2 text-sm text-on-surface placeholder:text-slate-500 focus:ring-1 focus:ring-secondary/50 transition-all" placeholder="Search for settings..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3">
+<button class="text-slate-400 hover:text-slate-100 transition-colors p-2 hover:bg-white/5 rounded-full">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<button class="text-slate-400 hover:text-slate-100 transition-colors p-2 hover:bg-white/5 rounded-full">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-white/10"></div>
+<div class="flex items-center gap-3 cursor-pointer group">
+<div class="text-right">
+<p class="text-sm font-semibold text-slate-100 leading-none">Alex Rivera</p>
+<p class="text-[10px] font-label-caps text-on-primary-container mt-1 uppercase">Pro User</p>
+</div>
+<img alt="User Profile" class="w-10 h-10 rounded-full border-2 border-white/10 group-hover:border-secondary transition-colors" data-alt="A professional headshot of a person with a serene and focused expression, set against a dark minimalist studio background. The lighting is soft and directional, highlighting facial features while maintaining a professional corporate modern aesthetic consistent with a high-end software application. The color temperature is slightly cool to match the navy and mint green branding of FocusRest." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZnSeuqqvZfQ8lFTabbXPIP6E_WemMSKvT2WKca20jJhMyptMYtCbUMDuELMLsbiuoESuCA1KfCZqjPPtLxLTral1u9abLwjk6_2MOSrGGUKIvvnvT38GS_mvoXuarwvb1Qe8mzvVs3NYURtoCgBgpxoBS-60TS5wazOku0ihvmwoRqr1-2etxoOF2G9o3tODGA72eyN1RcY_Cz-1GVbLRU_UIvx5eHaJqU5JG-ZbIy0QysH5GDorkaYd_Zavu8Ki-NpITEVBuR_0"/>
+</div>
+</div>
+</header>
+<main class="flex-1 p-10 max-w-7xl mx-auto w-full">
+<header class="mb-10">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Schedule &amp; Cycles</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-2xl">Configure your work and rest intervals to maximize productivity while maintaining mental clarity. Your body’s natural rhythm is the foundation of high performance.</p>
+</header>
+<div class="grid grid-cols-12 gap-gutter-md">
+<!-- Main Configuration Column -->
+<div class="col-span-12 lg:col-span-8 space-y-element-gap">
+<!-- Current Cycle Summary Card -->
+<section class="acrylic rounded-xl p-8 overflow-hidden relative group">
+<div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-secondary via-tertiary to-transparent"></div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md text-slate-100">Current Cycle</h3>
+<p class="text-sm text-on-surface-variant mt-1">Balanced deep work and restorative recovery</p>
+</div>
+<div class="px-4 py-2 rounded-full bg-secondary/10 border border-secondary/20 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_rgba(69,223,164,0.6)]"></span>
+<span class="text-xs font-bold font-label-caps text-secondary tracking-wider uppercase">Active Configuration</span>
+</div>
+</div>
+<div class="mt-10 flex items-center justify-around">
+<div class="text-center">
+<p class="text-sm font-label-caps text-on-surface-variant uppercase tracking-widest">Work Duration</p>
+<p class="text-5xl font-bold font-display-timer text-slate-100 mt-2">50<span class="text-xl text-on-surface-variant font-body-md ml-1">min</span></p>
+</div>
+<div class="h-12 w-[1px] bg-white/10"></div>
+<div class="text-center">
+<p class="text-sm font-label-caps text-on-surface-variant uppercase tracking-widest">Rest Duration</p>
+<p class="text-5xl font-bold font-display-timer text-tertiary mt-2">10<span class="text-xl text-on-surface-variant font-body-md ml-1">min</span></p>
+</div>
+<div class="h-12 w-[1px] bg-white/10"></div>
+<div class="text-center">
+<p class="text-sm font-label-caps text-on-surface-variant uppercase tracking-widest">Total Loop</p>
+<p class="text-5xl font-bold font-display-timer text-on-surface mt-2">60<span class="text-xl text-on-surface-variant font-body-md ml-1">min</span></p>
+</div>
+</div>
+</section>
+<!-- Interval Sliders -->
+<section class="acrylic rounded-xl p-8 space-y-10">
+<div class="space-y-6">
+<div class="flex justify-between items-end">
+<div>
+<h4 class="font-headline-md text-slate-100 text-lg">Work Interval</h4>
+<p class="text-sm text-on-surface-variant">Recommended: 45 - 60 minutes for deep focus.</p>
+</div>
+<span class="text-xl font-bold text-secondary">50 min</span>
+</div>
+<div class="relative group">
+<input class="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-secondary" max="120" min="15" type="range" value="50"/>
+<div class="flex justify-between mt-3 text-[10px] font-label-caps text-slate-500 uppercase tracking-widest">
+<span>15m</span>
+<span>45m</span>
+<span>60m</span>
+<span>90m</span>
+<span>120m</span>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="flex justify-between items-end">
+<div>
+<h4 class="font-headline-md text-slate-100 text-lg">Rest Interval</h4>
+<p class="text-sm text-on-surface-variant">Recommended: 5 - 15 minutes for neuro-regeneration.</p>
+</div>
+<span class="text-xl font-bold text-tertiary">10 min</span>
+</div>
+<div class="relative group">
+<input class="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-tertiary" max="30" min="5" type="range" value="10"/>
+<div class="flex justify-between mt-3 text-[10px] font-label-caps text-slate-500 uppercase tracking-widest">
+<span>5m</span>
+<span>10m</span>
+<span>15m</span>
+<span>20m</span>
+<span>30m</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Notification Style -->
+<section class="acrylic rounded-xl p-8">
+<div class="flex items-center gap-4 mb-6">
+<span class="material-symbols-outlined text-secondary" data-icon="notifications_active">notifications_active</span>
+<h4 class="font-headline-md text-slate-100 text-lg">Notification Style</h4>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<button class="flex flex-col items-center gap-4 p-6 rounded-xl border border-white/5 bg-white/5 hover:bg-white/10 transition-all border-secondary">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="art_track">art_track</span>
+<span class="text-sm font-semibold text-slate-100">Discrete Banner</span>
+</button>
+<button class="flex flex-col items-center gap-4 p-6 rounded-xl border border-white/5 bg-white/5 hover:bg-white/10 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant text-3xl" data-icon="volume_up">volume_up</span>
+<span class="text-sm font-semibold text-slate-400">Sound Only</span>
+</button>
+<button class="flex flex-col items-center gap-4 p-6 rounded-xl border border-white/5 bg-white/5 hover:bg-white/10 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant text-3xl" data-icon="layers">layers</span>
+<span class="text-sm font-semibold text-slate-400">Fade-in Overlay</span>
+</button>
+</div>
+</section>
+</div>
+<!-- Gamification & Sidebar Column -->
+<div class="col-span-12 lg:col-span-4 space-y-element-gap">
+<!-- Gamification Widget -->
+<section class="acrylic rounded-xl p-8 bg-gradient-to-br from-primary-container/40 to-surface-container-low/40">
+<div class="flex items-center justify-between mb-8">
+<h4 class="font-label-caps text-on-surface-variant uppercase tracking-widest">Productivity Pulse</h4>
+<span class="material-symbols-outlined text-secondary" data-icon="bolt">bolt</span>
+</div>
+<div class="space-y-8">
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 rounded-full border-4 border-secondary/20 flex items-center justify-center relative">
+<div class="absolute inset-0 border-4 border-secondary rounded-full border-t-transparent border-r-transparent -rotate-45"></div>
+<span class="text-xl font-bold text-slate-100">5</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-100">Daily Streak</p>
+<p class="text-xs text-on-surface-variant">5 days and counting</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 rounded-full border-4 border-tertiary/20 flex items-center justify-center relative">
+<div class="absolute inset-0 border-4 border-tertiary rounded-full border-b-transparent -rotate-12"></div>
+<span class="text-lg font-bold text-slate-100">4.5</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-100">Focus Hours Today</p>
+<p class="text-xs text-on-surface-variant">Top 5% of users</p>
+</div>
+</div>
+</div>
+<div class="mt-10 p-4 rounded-lg bg-white/5 border border-white/5 flex items-center gap-4">
+<img alt="Badge" class="w-12 h-12 rounded-full object-cover" data-alt="A clean, minimalist 3D rendering of a geometric glass achievement badge. The badge has a subtle glow effect and is presented against a dark, out-of-focus tech background. The design is sleek, monochromatic with mint green highlights, following a professional corporate tech aesthetic. The composition is centered and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByZLwt0Oy6weqQDlwAIOK2WkLhxaDOmbbL9oiiTvix18tD9zf-vARjzef1hy-iewoHRZyorRPRPhAP-Z1F8Oj9Kl9Lbsp7hJsQxZ7yKJ-qHuLngW2Gq8SNfWKCniszVtMbuFXro967ZHWiZlzbzEIPrudO-Lm0x8vUu6JP8RoEHxyIPoidZ_aK7VB3Lv-Pjpshfd5osskgtamdoVT_NCrPkc89yAx9tP_izX862MZr-X8kSZjyo3AwjEnz3g5au-I-g3-tyl0NEk0"/>
+<div>
+<p class="text-xs font-bold text-secondary uppercase tracking-widest">New Milestone</p>
+<p class="text-sm font-semibold text-slate-100">Mindful Architect</p>
+</div>
+</div>
+</section>
+<!-- System Info / Quick Actions -->
+<section class="acrylic rounded-xl p-8">
+<h4 class="font-label-caps text-on-surface-variant uppercase tracking-widest mb-6">Quick Actions</h4>
+<div class="space-y-3">
+<button class="w-full flex items-center justify-between p-4 rounded-lg border border-white/5 hover:bg-white/5 transition-all text-sm group">
+<span class="flex items-center gap-3 text-slate-300">
+<span class="material-symbols-outlined text-secondary" data-icon="sync">sync</span>
+                                    Auto-Sync Schedule
+                                </span>
+<div class="w-10 h-5 bg-secondary rounded-full relative">
+<div class="absolute top-1 right-1 w-3 h-3 bg-white rounded-full"></div>
+</div>
+</button>
+<button class="w-full flex items-center justify-between p-4 rounded-lg border border-white/5 hover:bg-white/5 transition-all text-sm group">
+<span class="flex items-center gap-3 text-slate-300">
+<span class="material-symbols-outlined text-slate-500" data-icon="do_not_disturb_on">do_not_disturb_on</span>
+                                    Focus Mode Blocklist
+                                </span>
+<span class="material-symbols-outlined text-slate-600 group-hover:text-slate-100 transition-colors" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</body></html>
