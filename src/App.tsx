@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BreakScreen } from "./components/BreakScreen";
 import { BreakWarningOverlay } from "./components/BreakWarningOverlay";
 import { DashboardPage } from "./pages/DashboardPage";
+import { showMainWindowForBreak } from "./services/nativeWindowService";
 import { SettingsPage } from "./pages/SettingsPage";
 import { useAudioStore } from "./store/audioStore";
 import { useSettingsStore } from "./store/settingsStore";
@@ -14,6 +15,22 @@ function App() {
   const audioStore = useAudioStore();
   const timerStore = useTimerStore(settingsStore.settings);
   const [view, setView] = useState<AppView>("DASHBOARD");
+  const currentTimerState = timerStore.snapshot.currentState;
+  const previousTimerStateRef = useRef(currentTimerState);
+
+  useEffect(() => {
+    const previousTimerState = previousTimerStateRef.current;
+
+    if (
+      previousTimerState !== "BREAK_RUNNING" &&
+      currentTimerState === "BREAK_RUNNING"
+    ) {
+      void showMainWindowForBreak();
+    }
+
+    previousTimerStateRef.current = currentTimerState;
+  }, [currentTimerState]);
+
   const breakScreen = timerStore.snapshot.currentState === "BREAK_RUNNING" ? (
     <BreakScreen
       audioStore={audioStore}
