@@ -163,15 +163,6 @@ export function SettingsForm({ initialSettings, onSave }: SettingsFormProps) {
               name="launchOnStartup"
               onChange={(checked) => updateField("launchOnStartup", checked)}
             />
-            <CheckboxField
-              checked={draft.minimizeToTrayDuringWork}
-              description="Solo guarda la preferencia. La bandeja se implementará en otra fase."
-              label="Minimizar al tray durante trabajo"
-              name="minimizeToTrayDuringWork"
-              onChange={(checked) =>
-                updateField("minimizeToTrayDuringWork", checked)
-              }
-            />
           </div>
         </section>
       </div>
